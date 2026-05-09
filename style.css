@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+h1,h2,h3{
+    font-family: "Press Start 2P", system-ui;
+    color: white;
+}
+
+
+.container {
+    margin: 0 auto;
+    width: 1400px;
+}
+
+.container--products{
+    width: 70wv;
+}
+
+body {
+    color: white;
+    font-family: "Pixelify Sans", sans-serif;
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    background-color: #313131;
+}
+
+.logo__img-mine {
+    margin-top: 30px;
+    height: 3em;
+}
+
+.logo__img-lego {
+    height: 3em;
+}
+.header__inner {
+    height: 10em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0;
+}
+.title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.title__subtext{
+    transform: translateY(-1.5em);
+}
+
+.search__bar{
+    background-color: #313131;
+    border: none;
+}
+
+.searchbar{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: auto;
+}
+
+
+.hero {
+    background-color: #d88c14;
+    color: black;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hero__image {
+    height: 500px;
+    border-radius: 40px;
+}
+.hero__text {
+    padding-right: 50px;
+    font-size: 20px;
+}
+.hero__p{
+    display: flex;
+    align-items: center;
+    padding-right: 50px;
+    color:  white;
+
+}
+
+
+.catalogue__items {
+    display: grid;
+    grid-template-columns: 33% 33% 33%;
+    justify-items: center;
+    row-gap: 30px;
+}
+.catalogue__title {
+    text-align: center;
+    padding: 25px;
+    color:  white;
+}
+
+.product-card{
+    height: 25em;
+    padding: 1em 1.5em;
+    width: 20em;
+    background-color: white;
+    border-radius: 10px;
+    color:  black;
+}
+.product-card__img {
+    height: 70%;
+    width: 100%;
+    object-fit: cover;
+}
+
+.product-card__buy {
+    padding: 0.5em 1em;
+    text-align: left;
+    background-color: darkorange;
+    border-radius: 20px;
+}
