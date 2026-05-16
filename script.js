@@ -30,9 +30,19 @@ let products = [
         price: 69.99
     },
     { 
-        title: "Scuderia Ferrari HP Lewis Hamilton Helmet",  
+        title: "Scuderia Ferrari HP Lewis Hamilton",  
         image: "images/products/Lewis_Hamilton.png",
         price: 89.99
+    },
+    { 
+        title: "Scuderia Ferrari HP Charles Leclerc",  
+        image: "images/products/Leclerc.png",
+        price: 89.99
+    },
+    { 
+        title: "Ferrari SF-24 F1 Car",  
+        image: "images/products/ferarri.png",
+        price: 229.99
     },
 ]
 
