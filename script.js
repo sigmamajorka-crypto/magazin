@@ -1,13 +1,13 @@
 let products = [
     {
         title: "The Going Merry Pirate Ship",  
-        image: "/images/products/Going_marry.png",
+        image: "images/products/Going_marry.png",
         price: 140,
         description: 'Experience the magic of the Gum-Gum Fruit (75647) with this LEGO® ONE PIECE building set, featuring minifigures of the young Monkey D. Luffy and the adult Luffy with long, movable arms that can extend right or left. This ONE PIECE merch inspired by the Netflix live action show features the legendary Fruit and makes a great gift for boys and girls ages 9 years old and up. Open the top of the authentically detailed Devil Fruit to reveal a scene showing young Luffy discovering the Fruit for the first time in Windmill Village hut. This birthday, holiday or any day gift idea comes with a nameplate stand, so fans can display their iconic Fruit for all to admire. And with the LEGO Builder app, kids can build with confidence – zoom, rotate in 3Dand track progress with easy-to-follow digital instructions. Set contains 482 pieces.',
     },
     {
         title: "Gum-Gum Fruit",  
-        image: "/images/products/Gum-gum.png",
+        image: "images/products/Gum-gum.png",
         price: 69.99,
         description: 'Experience the magic of the Gum-Gum Fruit (75647) with this LEGO® ONE PIECE building set, featuring minifigures of the young Monkey D. Luffy and the adult Luffy with long, movable arms that can extend right or left. This ONE PIECE merch inspired by the Netflix live action show features the legendary Fruit and makes a great gift for boys and girls ages 9 years old and up. Open the top of the authentically detailed Devil Fruit to reveal a scene showing young Luffy discovering the Fruit for the first time in Windmill Village hut. This birthday, holiday or any day gift idea comes with a nameplate stand, so fans can display their iconic Fruit for all to admire. And with the LEGO Builder app, kids can build with confidence – zoom, rotate in 3Dand track progress with easy-to-follow digital instructions. Set contains 482 pieces.',
     },
@@ -36,16 +36,16 @@ let products = [
         description: 'This cute character from the ONE PIECE live action Netflix show makes a great gift for boys and girls ages 9 years old and up. The Chopper building figure can either stand or sit, be freestanding or positioned securely on its stand with an accompanying nameplate. Position and pose the model for dynamic play or display by moving the jointed arms, head and mouth. Authentic accessories include a book, box, syringe, bottle and a larger bottle containing a rumble ball. Chopper also has a detachable blue backpack, which opens to provide storage space. A soft piece of textile sits over the figure’s shoulders to represent his fur. This set makes a great birthday present, holiday surprise, or anytime treat. And with the LEGO® Builder app, kids can create with confidence – zoom, rotate in 3D and track progress with easy-to-follow digital instructions. This set contains 577 pieces.',
     },
     { 
-        title: "Scuderia Ferrari HP Lewis Hamilton",  
-        image: "images/products/Lewis_Hamilton.png",
-        price: 89.99,
-        description: 'Pay homage to a British racing legend and create cool merch with this LEGO® Editions Scuderia Ferrari HP Lewis Hamilton Helmet (43022) building set for Formula 1® fans ages 14 and up. Car enthusiasts will have fun crafting the display model, which comes in Ferrari’s iconic Modena yellow color. It’s highly detailed and features printed decorations, including Lewis’ unique driver number, and a signature plaque. It includes a Lewis Hamilton minifigure in his red Scuderia Ferrari HP racing suit. Once complete, it becomes stunning sports decor that fans can display on its own or alongside the other collectible LEGO F1® helmets, which are sold separately. Keep it for yourself or thrill teens and car lovers by giving it as a birthday or holiday gift. It’s available in the LEGO Builder app, where budding race car drivers can take pit stops to track their progress and rotate their creations. Set contains 884 pieces.',
-    },
-    { 
         title: "Scuderia Ferrari HP Charles Leclerc",  
         image: "images/products/Leclerc.png",
         price: 89.99,
         description: 'Ignite imaginations and create awesome Formula 1® merchandise with the LEGO® Editions Scuderia Ferrari HP Charles Leclerc Helmet (43014) building set for teens and F1® fans ages 14 and up. Vehicle enthusiasts can immerse themselves in the racing action as they craft a highly detailed F1® replica helmet from LEGO bricks. It comes in Ferrari’s famous Rosso Corsa (racing red) and features printed graphic details, such as Charles’ driver number and other personal printed details. It also includes a Charles Leclerc minifigure and a branded plaque featuring his signature. Once fans have crossed the finish line, they can display the LEGO helmet proudly as sports decor. It also makes a great birthday gift for teens and F1® fans. For added fun, this F1® model kit is available in the LEGO Builder app, where budding racers can take pitstops to track their progress and rotate their creations. Set contains 886 pieces.',
+    },
+    { 
+        title: "Scuderia Ferrari HP Lewis Hamilton",  
+        image: "images/products/Lewis_Hamilton.png",
+        price: 89.99,
+        description: 'Pay homage to a British racing legend and create cool merch with this LEGO® Editions Scuderia Ferrari HP Lewis Hamilton Helmet (43022) building set for Formula 1® fans ages 14 and up. Car enthusiasts will have fun crafting the display model, which comes in Ferrari’s iconic Modena yellow color. It’s highly detailed and features printed decorations, including Lewis’ unique driver number, and a signature plaque. It includes a Lewis Hamilton minifigure in his red Scuderia Ferrari HP racing suit. Once complete, it becomes stunning sports decor that fans can display on its own or alongside the other collectible LEGO F1® helmets, which are sold separately. Keep it for yourself or thrill teens and car lovers by giving it as a birthday or holiday gift. It’s available in the LEGO Builder app, where budding race car drivers can take pit stops to track their progress and rotate their creations. Set contains 884 pieces.',
     },
     { 
         title: "Ferrari SF-24 F1 Car",  
@@ -65,10 +65,26 @@ products = products.map((product, index) => (
 let productsContainer = document.querySelector(".catalogue__items")
 
 products.forEach(function(product){
-    productsContainer.innerHTML += `<div class="product-card">
+    productsContainer.innerHTML += `<div class="product-card" onclick="openFullItem(${product.id})">
                         <img src="${product.image}" alt="Going_Marry" class="product-card__img">
                         <p class="product-card__title">${product.title}</p> 
                         <p class="product-card__price">${product.price}$</p>
                         <button class="product-card__buy">Add to bug</button>
                     </div>`
 })
+
+const itemFull = document.querySelector(".item-full")
+const itemFullClose = document.querySelector(".item-full__close")
+
+itemFullClose.addEventListener("click", function(){
+    itemFull.classList.add("item-full--closed")
+})
+
+function openFullItem(id){
+    const product = products.find(item => id === item.id)
+    itemFull.classList.remove("item-full--closed")
+    itemFull.querySelector(".item-full__title").innerText = product.title
+    itemFull.querySelector(".item-full__image").src = product.image
+    itemFull.querySelector(".item-full__descr").innerText = product.description
+    itemFull.querySelector(".item-full__orice").innerText = product.price
+}
