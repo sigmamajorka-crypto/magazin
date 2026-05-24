@@ -26,9 +26,10 @@
                     <button class="search__bar">
                         <img src="images/search.svg" alt="cartinka">
                     </button>
-                    <input type="text" class="search-bar" placeholder="Search">
+                    <input type="text" class="search-bar" placeholder="Search" onclick="openOverlay()">
+                    
                 </div>
-
+                <div class="overlay" onclick="closeOverlay()"></div>
 
             </div>
         </div>
@@ -57,7 +58,7 @@
             </div>
             </section>
 
-            <div class="item-full">
+             <div class="item-full">
 
                 <button class="item-full__close">X</button>
 
@@ -77,18 +78,25 @@
             </div>
 
             <!-- <div class="basket__container">
+                <div class="basket__information">
 
-                <div class="basket__img">
-                    <img src="images/products/Lewis_Hamilton.png" alt="Lewis Hamilton">
-                </div>
-                <div class="basket__main">
-                    <div class="basket__main__text">
-                        <h3 class="basket__title">Lewis Hamilton</h3>
-                        <p class="basket__descr">Pay homage to a British racing legend and create cool merch with this LEGO® Editions Scuderia Ferrari HP Lewis Hamilton Helmet (43022) building set for Formula 1® fans ages 14 and up. Car enthusiasts will have fun crafting the display model, which comes in Ferrari’s iconic Modena yellow color. It’s highly detailed and features printed decorations, including Lewis’ unique driver number, and a signature plaque. It includes a Lewis Hamilton minifigure in his red Scuderia Ferrari HP racing suit. Once complete, it becomes stunning sports decor that fans can display on its own or alongside the other collectible LEGO F1® helmets, which are sold separately.</p>
+                    <div class="basket__item">
+
+                        <img class="basket__img" src="images/products/Lewis_Hamilton.png" alt="Lewis Hamilton">
+                        
+                         <div class="basket__main">
+                            <div class="basket__main__text">
+                                <h3 class="basket__title">Lewis Hamilton</h3>
+                                <p class="basket__price">$89.99</p>
+                            </div>
+                        </div>
+                        <button class="basket__delete">Delete</button>
+                        
                     </div>
-              
-                <div class="basket__buy">
-                    <p class="basket__price">$89.99</p>
+                    
+                </div>
+                <div class="basket__summary">
+                    <p class="basket__total"></p>
                     <button class="basket__btn">Add to bag</button>
                 </div>
             </div> -->

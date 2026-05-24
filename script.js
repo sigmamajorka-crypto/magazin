@@ -65,7 +65,7 @@ products = products.map((product, index) => (
 let productsContainer = document.querySelector(".catalogue__items")
 
 products.forEach(function(product){
-    productsContainer.innerHTML += `<div class="product-card" onclick="openFullItem(${product.id})">
+    productsContainer.innerHTML += `<div class="product-card" onclick="openFullItem(event, ${product.id})">
                         <img src="${product.image}" alt="Going_Marry" class="product-card__img">
                         <p class="product-card__title">${product.title}</p> 
                         <p class="product-card__price">${product.price}$</p>
@@ -80,11 +80,25 @@ itemFullClose.addEventListener("click", function(){
     itemFull.classList.add("item-full--closed")
 })
 
-function openFullItem(id){
+function openFullItem(event, id){
+    if (event.target.classList.contains("product-card__buy")) {
+        return
+    }
     const product = products.find(item => id === item.id)
     itemFull.classList.remove("item-full--closed")
     itemFull.querySelector(".item-full__title").innerText = product.title
     itemFull.querySelector(".item-full__image").src = product.image
     itemFull.querySelector(".item-full__descr").innerText = product.description
-    itemFull.querySelector(".item-full__orice").innerText = product.price
+    itemFull.querySelector(".item-full__price").innerText = product.price
+}
+
+function closeOverlay(){
+    document.querySelector(".overlay").style.display = "none"
+}
+function openOverlay(){
+    document.querySelector(".overlay").style.display = "block"
+}
+
+function deleteContainer(button) {
+    
 }
