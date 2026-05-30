@@ -69,7 +69,7 @@ products.forEach(function(product){
                         <img src="${product.image}" alt="Going_Marry" class="product-card__img">
                         <p class="product-card__title">${product.title}</p> 
                         <p class="product-card__price">${product.price}$</p>
-                        <button class="product-card__buy">Add to bug</button>
+                        <button class="product-card__buy" onclick="addToCart(${product.id})">Add to bug</button>
                     </div>`
 })
 
@@ -103,3 +103,50 @@ function deleteContainer(button) {
     
 }
 
+const cartContainer = document.querySelector(".basket__container")
+
+let cartItems = []
+
+function getCartItems(){
+    if (localStorage.getItem("cartItems")){
+        cartItems = JSON.parse(localStorage.getItem("cartItems"))
+    } else {
+        cartItems = []
+    }
+}
+getCartItems()
+
+
+
+function addToCart(id){
+    const product = products.find(item => id === item.id)
+    
+    cartItems.push(product)
+    localStorage.setItem("cartItems", JSON.stringify(cartItems))
+}
+
+function removeFromCart(id){
+    cartItems = cartItems.filter(item => item.id !== id)
+
+    localStorage.setItem("cartItems", JSON.stringify(cartItems))
+
+}
+
+let cartItemsContainer = document.querySelector(".basket__information")
+
+function openCart(){
+    cartContainer.classList.toggle("basket__container--closed")
+    cartItemsContainer.innerHTML = ""
+    cartItems.map((item)=>{
+        cartItemsContainer.innerHTML += `<div class="basket__item">
+                        <img class="basket__img" src="${item.image}" alt="Lewis Hamilton">
+                         <div class="basket__main">
+                            <div class="basket__main__text">
+                                <h3 class="basket__title">${item.title}</h3>
+                                <p class="basket__price">$${item.price}</p>
+                            </div>
+                         </div>
+                    </div>`
+    }
+)
+}

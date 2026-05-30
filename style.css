@@ -166,7 +166,7 @@ nav a {
 
 .product-card{
     height: 25em;
-    padding: 1em 1.5em;
+    padding: 2em 1.5em;
     width: 20em;
     background-color: white;
     border-radius: 10px;
@@ -178,9 +178,16 @@ nav a {
     object-fit: cover;
 }
 
+.product-card__title {
+    font-size: large;
+}
+
+.product-card__price {
+    font-size: large;
+}
+
 .product-card__buy {
     padding: 0.5em 1em;
-    text-align: left;
     background-color: darkorange;
     border-radius: 20px;
 }
@@ -245,7 +252,7 @@ nav a {
 
 .item-full__descr{
     color: black;
-    font-size: 20px;
+    font-size: 18px;
 }
 
 .item-full__buy{
@@ -265,7 +272,7 @@ nav a {
     border-radius: 20px;
     padding: 10px;
     margin: 10px;
-    font-size: large;
+    font-size: medium;
 }
 
 .basket__container {
@@ -281,6 +288,10 @@ nav a {
     display: flex;
     z-index: 15;
     border: solid black 10px;
+}
+
+.basket__container--closed{
+    display: none;
 }
 
 .basket__information{
@@ -362,4 +373,31 @@ nav a {
     width: 20em;
     font-size: 20px;
     border: solid black 3px;
+}
+
+.cart-open {
+    width: 7em;
+    height: 7em;
+    background-color: #fff;
+    border-radius: 100%;
+    border: 3px solid black;
+    position: fixed;
+    right: 5px;
+    bottom: 5%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cart-open img {
+    height: 50%;
+}
+
+.container__footer {
+    margin: 0 auto;
+    width: min(1400px, 100%);
+}
+
+.about-us__descr {
+    font-size: medium;
 }
